@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+
+  <!-- Art -->
+  <remove-project name="LineageOS/android_art" />
+
+  <!-- Build -->
+  <remove-project name="LineageOS/android_build" />
+  <remove-project name="LineageOS/android_build_soong" />
+  
+  <!-- Frameworks -->
+  <remove-project name="LineageOS/android_frameworks_av" />
+  <remove-project name="LineageOS/android_frameworks_base" />
+  <remove-project name="LineageOS/android_frameworks_native" />
+  <remove-project name="LineageOS/android_frameworks_libs_systemui" />
+
+  <!-- Hardware -->
+  <remove-project name="LineageOS/android_hardware_lineage_interfaces" />
+  <remove-project name="LineageOS/android_hardware_qcom-caf_common" />
+
+  <!-- Lineage Infra -->
+  <remove-project name="LineageOS/charter" />
+  <remove-project name="LineageOS/cm_crowdin" />
+  <remove-project name="LineageOS/contributors-cloud-generator" />
+  <remove-project name="LineageOS/hudson" />
+  <remove-project name="LineageOS/mirror" />
+  <remove-project name="LineageOS/www" />
+  <remove-project name="LineageOS/lineage_wiki" />
+
+  <!-- Lineage Manifest -->
+  <remove-project name="LineageOS/android" />
+
+  <!-- Modules -->
+  <remove-project name="LineageOS/android_packages_modules_Bluetooth" />
+  <remove-project name="LineageOS/android_packages_modules_Connectivity" />
+  <remove-project name="LineageOS/android_packages_modules_Wifi" />
+
+  <!-- Overlays -->
+  <remove-project name="LineageOS/android_packages_overlays_Lineage" />
+
+  <!-- Packages -->
+  <remove-project name="LineageOS/android_packages_apps_Aperture" />
+  <remove-project name="LineageOS/android_packages_apps_AudioFX" />
+  <remove-project name="LineageOS/android_packages_apps_Backgrounds" />
+  <remove-project name="LineageOS/android_packages_apps_Contacts" />
+  <remove-project name="LineageOS/android_packages_apps_DeskClock" />
+  <remove-project name="LineageOS/android_packages_apps_Dialer" />
+  <remove-project name="LineageOS/android_packages_apps_DocumentsUI" />
+  <remove-project name="LineageOS/android_packages_apps_Etar" />
+  <remove-project name="LineageOS/android_packages_apps_ExactCalculator" />
+  <remove-project name="LineageOS/android_packages_apps_Glimpse" />
+  <remove-project name="LineageOS/android_packages_apps_Jelly" />
+  <remove-project name="LineageOS/android_packages_apps_Launcher3" />
+  <remove-project name="LineageOS/android_packages_apps_LineageParts" />
+  <remove-project name="LineageOS/android_packages_apps_Messaging" />
+  <remove-project name="LineageOS/android_packages_apps_Recorder" />
+  <remove-project name="LineageOS/android_packages_apps_Settings" />
+  <remove-project name="LineageOS/android_packages_apps_SetupWizard" />
+  <remove-project name="LineageOS/android_packages_apps_Stk" />
+  <remove-project name="LineageOS/android_packages_apps_ThemePicker" />
+  <remove-project name="LineageOS/android_packages_apps_Twelve" />
+  <remove-project name="LineageOS/android_packages_apps_Updater" />
+
+  <!-- Recovery -->
+  <remove-project name="LineageOS/android_bootable_recovery" />
+
+  <!-- SDK -->
+  <remove-project name="LineageOS/android_lineage-sdk" />
+
+  <!-- SEPolicy -->
+  <remove-project name="LineageOS/android_device_lineage_sepolicy" />
+
+  <!-- Services -->
+  <remove-project name="LineageOS/android_packages_services_Telecomm" />
+
+  <!-- System -->
+  <remove-project name="LineageOS/android_system_core" />
+  <remove-project name="LineageOS/android_system_sepolicy" />
+
+  <!-- Vendor -->
+  <remove-project name="LineageOS/android_vendor_lineage" />
+  <remove-project name="LineageOS/android_vendor_crowdin" />
+
+</manifest>

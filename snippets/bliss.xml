@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+
+  <remote name="BlissRoms"
+          fetch="ssh://git@github.com/BlissRoms"
+          revision="xylobium"
+          review="review.blissroms.org" />
+
+  <remote name="BlissRoms-GitLab"
+          fetch="https://gitlab.com/BlissLabs/BlissRoms" 
+          revision="xylobium" />
+
+  <remote name="BlissRoms-Devices"
+          fetch="https://github.com/BlissRoms-Devices" />
+
+  <!-- Remove first some AOSP repos -->
+  <include name="snippets/remove.xml" />
+
+  <!-- Art -->
+  <project path="art" name="platform_art" groups="pdk" remote="BlissRoms" />
+
+  <!-- Build -->
+  <project path="build/make" name="platform_build_make" groups="pdk,sysui-studio" remote="BlissRoms" >
+    <linkfile src="CleanSpec.mk" dest="build/CleanSpec.mk" />
+    <linkfile src="buildspec.mk.default" dest="build/buildspec.mk.default" />
+    <linkfile src="core" dest="build/core" />
+    <linkfile src="envsetup.sh" dest="build/envsetup.sh" />
+    <linkfile src="target" dest="build/target" />
+    <linkfile src="tools" dest="build/tools" />
+  </project>
+  <project path="build/soong" name="platform_build_soong" groups="pdk,tradefed,sysui-studio" remote="BlissRoms" >
+    <linkfile src="root.bp" dest="Android.bp" />
+    <linkfile src="bootstrap.bash" dest="bootstrap.bash" />
+  </project>
+
+  <!-- Frameworks -->
+  <project path="frameworks/av" name="platform_frameworks_av" groups="pdk,sysui-studio" remote="BlissRoms" />
+  <project path="frameworks/base" name="platform_frameworks_base" groups="pdk-cw-fs,pdk-fs,sysui-studio" remote="BlissRoms" />
+  <project path="frameworks/native" name="platform_frameworks_native" groups="pdk,sysui-studio" remote="BlissRoms" />
+  <project path="frameworks/libs/systemui" name="platform_frameworks_libs_systemui" groups="pdk-cw-fs,pdk-fs,sysui-studio" remote="BlissRoms" />
+
+  <!-- Hardware -->
+  <project path="hardware/qcom-caf/common" name="platform_hardware_qcom-caf_common" groups="qcom" remote="BlissRoms" >
+    <!-- add guard for AOSP hardware/qcom dir -->
+    <linkfile src="os_pickup_aosp.mk" dest="hardware/qcom/Android.mk" />
+    <!-- add guards for CAF repositories -->
+    <linkfile src="os_pickup_sepolicy_vndr.mk" dest="device/qcom/sepolicy_vndr/SEPolicy.mk" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/msm8953/Android.bp" />
+    <!--
+    <linkfile src="os_pickup.bp" dest="hardware/qcom-caf/msm8996/Android.bp" />
+    <linkfile src="os_pickup.mk" dest="hardware/qcom-caf/msm8996/Android.mk" />
+    -->
+    <linkfile src="os_pickup.bp" dest="hardware/qcom-caf/msm8998/Android.bp" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sdm660/Android.bp" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sdm845/Android.bp" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8150/Android.bp" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8250/Android.bp" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8350/Android.bp" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8450/Android.bp" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8450-6.6/Android.bp" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8550/Android.bp" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8650/Android.bp" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8750/Android.bp" />
+  </project>
+
+  <!-- Interfaces -->
+  <project path="hardware/bliss/interfaces" name="platform_hardware_bliss_interfaces" remote="BlissRoms" />
+
+  <!-- Modules -->
+  <project path="packages/modules/Bluetooth" name="platform_packages_modules_Bluetooth" groups="pdk" remote="BlissRoms" />
+  <project path="packages/modules/Connectivity" name="platform_packages_modules_Connectivity" groups="pdk-cw-fs,pdk-fs" remote="BlissRoms-GitLab" />
+  <project path="packages/modules/Wifi" name="platform_packages_modules_Wifi" groups="pdk-cw-fs,pdk-fs,sysui-studio" remote="BlissRoms" />
+
+  <!-- Overlays -->
+  <project path="packages/overlays/Bliss" name="platform_packages_overlays_Bliss" remote="BlissRoms" />
+
+  <!-- Packages -->
+  <project path="packages/apps/Aperture" name="platform_packages_apps_Aperture" remote="BlissRoms" />
+  <project path="packages/apps/AudioFX" name="platform_packages_apps_AudioFX" remote="BlissRoms" />
+  <project path="packages/apps/Backgrounds" name="platform_packages_apps_Backgrounds" remote="BlissRoms" />
+  <project path="packages/apps/Blissify" name="platform_packages_apps_Blissify" remote="BlissRoms" />
+  <project path="packages/apps/BlissUpdater" name="platform_packages_apps_BlissUpdater" remote="BlissRoms" />
+  <project path="packages/apps/Contacts" name="platform_packages_apps_Contacts" groups="pdk-fs" remote="BlissRoms" />
+  <project path="packages/apps/DeskClock" name="platform_packages_apps_DeskClock" groups="pdk-fs" remote="BlissRoms" />
+  <project path="packages/apps/Dialer" name="platform_packages_apps_Dialer" groups="pdk-fs" remote="BlissRoms" />
+  <project path="packages/apps/DocumentsUI" name="platform_packages_apps_DocumentsUI" groups="pdk-cw-fs,pdk-fs" remote="BlissRoms" />
+  <project path="packages/apps/Etar" name="platform_packages_apps_Etar" remote="BlissRoms" />
+  <project path="packages/apps/ExactCalculator" name="platform_packages_apps_ExactCalculator" remote="BlissRoms" />
+  <project path="packages/apps/GameSpace" name="platform_packages_apps_GameSpace" remote="BlissRoms" />
+  <project path="packages/apps/Glimpse" name="platform_packages_apps_Glimpse" remote="BlissRoms" />
+  <project path="packages/apps/Jelly" name="platform_packages_apps_Jelly" remote="BlissRoms" />
+  <project path="packages/apps/Launcher3" name="platform_packages_apps_Launcher3" groups="pdk-fs,sysui-studio,pdk-cw-tvc" remote="BlissRoms" />
+  <project path="packages/apps/LineageParts" name="platform_packages_apps_LineageParts" remote="BlissRoms" />
+  <project path="packages/apps/LMOFreeform" name="platform_packages_apps_LMOFreeform" remote="BlissRoms" />
+  <project path="packages/apps/Messaging" name="platform_packages_apps_Messaging" groups="pdk-fs" remote="BlissRoms" />
+  <project path="packages/apps/Recorder" name="platform_packages_apps_Recorder" remote="BlissRoms" />
+  <project path="packages/apps/Settings" name="platform_packages_apps_Settings" groups="pdk-fs,pdk-cw-tvc,sysui-studio" remote="BlissRoms"/>
+  <project path="packages/apps/SetupWizard" name="platform_packages_apps_SetupWizard" remote="BlissRoms" />
+  <project path="packages/apps/Stk" name="platform_packages_apps_Stk" groups="apps_stk,pdk-fs" remote="BlissRoms" />
+  <project path="packages/apps/ThemePicker" name="platform_packages_apps_ThemePicker" groups="pdk-fs,sysui-studio" remote="BlissRoms" />
+  <project path="packages/apps/Twelve" name="platform_packages_apps_Twelve" remote="BlissRoms" />
+
+  <!-- Recovery -->
+  <project path="bootable/recovery" name="platform_bootable_recovery" groups="pdk" remote="BlissRoms" />
+
+  <!-- SDK -->
+  <project path="lineage-sdk" name="platform_lineage-sdk" remote="BlissRoms" />
+
+  <!-- SEPolicy -->
+  <project path="device/bliss/sepolicy" name="platform_device_bliss_sepolicy" remote="BlissRoms" />
+
+  <!-- Services -->
+  <project path="packages/services/OmniJaws" name="platform_packages_services_OmniJaws" remote="BlissRoms" />
+  <project path="packages/services/Telecomm" name="platform_packages_services_Telecomm" groups="pdk-cw-fs,pdk-fs" remote="BlissRoms" />
+
+  <!-- System -->
+  <project path="system/core" name="platform_system_core" groups="pdk" remote="BlissRoms" />
+  <project path="system/sepolicy" name="platform_system_sepolicy" groups="pdk" remote="BlissRoms" />
+
+  <!-- Vendor -->
+  <project path="vendor/bliss" name="platform_vendor_bliss" remote="BlissRoms" />
+  <project path="vendor/extras" name="platform_vendor_extras" remote="BlissRoms-GitLab" />
+  <project path="vendor/gapps" name="MindTheGapps/vendor_gapps" revision="cinnamonbun" />
+
+</manifest>
