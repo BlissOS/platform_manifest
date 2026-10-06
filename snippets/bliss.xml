@@ -40,6 +40,7 @@
   <project path="frameworks/libs/systemui" name="platform_frameworks_libs_systemui" groups="pdk-cw-fs,pdk-fs,sysui-studio" remote="BlissRoms" />
 
   <!-- Hardware -->
+  <project path="hardware/lineage/compat" name="platform_hardware_lineage_compat" remote="BlissRoms" />
   <project path="hardware/qcom-caf/common" name="platform_hardware_qcom-caf_common" groups="qcom" remote="BlissRoms" >
     <!-- add guard for AOSP hardware/qcom dir -->
     <linkfile src="os_pickup_aosp.mk" dest="hardware/qcom/Android.mk" />

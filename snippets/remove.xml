@@ -15,6 +15,7 @@
   <remove-project name="LineageOS/android_frameworks_libs_systemui" />
 
   <!-- Hardware -->
+  <remove-project name="LineageOS/android_hardware_lineage_compat" />
   <remove-project name="LineageOS/android_hardware_lineage_interfaces" />
   <remove-project name="LineageOS/android_hardware_qcom-caf_common" />
 
