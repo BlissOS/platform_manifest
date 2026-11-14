@@ -6,30 +6,20 @@
        are pushed; until then these paths sync from upstream lineage-24.0.
        When enabling it, also move device/generic/x86_64_tablet in
        04-custom.xml to remote="bass-core". -->
-  <remove-project name="LineageOS/android_art" />
   <remove-project name="LineageOS/android_bionic" />
-  <remove-project name="LineageOS/android_bootable_recovery" />
-  <remove-project name="LineageOS/android_build_soong" />
   <remove-project name="LineageOS/android_device_google_atv" />
   <remove-project name="LineageOS/android_device_lineage_atv" />
   <remove-project name="LineageOS/android_external_mksh" />
   <remove-project name="platform/external/toybox" />
-  <remove-project name="LineageOS/android_frameworks_av" />
-  <remove-project name="LineageOS/android_frameworks_base" />
-  <remove-project name="LineageOS/android_frameworks_native" />
   <remove-project name="LineageOS/android_hardware_interfaces" />
-  <remove-project name="LineageOS/android_packages_apps_Settings" />
   <remove-project name="LineageOS/android_packages_apps_TvSettings" />
-  <remove-project name="LineageOS/android_packages_modules_Bluetooth" />
   <remove-project name="platform/packages/modules/NetworkStack" />
   <remove-project name="platform/prebuilts/abi-dumps/vndk" />
   <remove-project name="platform/system/apex" />
-  <remove-project name="LineageOS/android_system_core" />
   <remove-project name="LineageOS/android_system_media" />
   <remove-project name="platform/system/hardware/interfaces" />
   <remove-project name="platform/system/linkerconfig" />
   <remove-project name="LineageOS/android_system_vold" />
-  <remove-project name="LineageOS/android_vendor_lineage" />
   <remove-project name="LineageOS/android_packages_apps_Catapult" />
 
   <project path="art" name="android_art" remote="bass-core" groups="pdk" />
