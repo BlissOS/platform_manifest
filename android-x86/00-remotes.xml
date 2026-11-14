@@ -21,5 +21,10 @@
   <remote name="bass-core"
           fetch="https://github.com/los-tv-x86"
           revision="lineage-24.0" />
+  <!-- Private BlissOS forks of BlissRoms repos: BlissRoms xylobium plus the
+       Bass-Core x86 commits, on branch xylobium-x86 (05-modified.xml). -->
+  <remote name="bos-private"
+          fetch="ssh://git@github.com/BlissOS-private"
+          revision="xylobium-x86" />
 
 </manifest>

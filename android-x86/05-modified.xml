@@ -2,10 +2,8 @@
 <manifest>
   <!-- Lineage/AOSP projects carrying the Bass-Core x86 changes, rebased from
        los-tv-x86 lineage-23.2 onto lineage-24.0 (remote bass-core).
-       default.xml does not include this file until those lineage-24.0 branches
-       are pushed; until then these paths sync from upstream lineage-24.0.
-       When enabling it, also move device/generic/x86_64_tablet in
-       04-custom.xml to remote="bass-core". -->
+       Projects BlissRoms already forks (snippets/bliss.xml) are not listed
+       here; snippets/remove.xml already drops their Lineage originals. -->
   <remove-project name="LineageOS/android_bionic" />
   <remove-project name="LineageOS/android_device_google_atv" />
   <remove-project name="LineageOS/android_device_lineage_atv" />
@@ -37,4 +35,16 @@
   <project path="system/hardware/interfaces" name="android_system_hardware_interfaces" groups="pdk,sysui-studio" remote="bass-core" />
   <project path="packages/apps/Catapult" name="android_packages_apps_Catapult" remote="bass-core" />
   <project path="packages/apps/TvSettings" name="android_packages_apps_TvSettings" remote="bass-core" groups="pdk-fs" />
+
+  <!-- BlissRoms forks (snippets/bliss.xml) with the Bass-Core x86 commits
+       cherry-picked on top, tracked from BlissOS-private xylobium-x86. -->
+  <extend-project name="platform_art" remote="bos-private" revision="xylobium-x86" />
+  <extend-project name="platform_bootable_recovery" remote="bos-private" revision="xylobium-x86" />
+  <extend-project name="platform_build_soong" remote="bos-private" revision="xylobium-x86" />
+  <extend-project name="platform_frameworks_av" remote="bos-private" revision="xylobium-x86" />
+  <extend-project name="platform_frameworks_base" remote="bos-private" revision="xylobium-x86" />
+  <extend-project name="platform_frameworks_native" remote="bos-private" revision="xylobium-x86" />
+  <extend-project name="platform_packages_apps_Settings" remote="bos-private" revision="xylobium-x86" />
+  <extend-project name="platform_packages_modules_Bluetooth" remote="bos-private" revision="xylobium-x86" />
+  <extend-project name="platform_system_core" remote="bos-private" revision="xylobium-x86" />
 </manifest>
