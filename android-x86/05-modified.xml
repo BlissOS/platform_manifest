@@ -22,32 +22,19 @@
   <remove-project name="LineageOS/android_system_vold" />
   <remove-project name="LineageOS/android_packages_apps_Catapult" />
 
-  <project path="art" name="android_art" remote="bass-core" groups="pdk" />
   <project path="bionic" name="android_bionic" remote="bass-core" groups="pdk" />
-  <project path="bootable/recovery" name="android_bootable_recovery" remote="bass-core" groups="pdk" />
-  <project path="build/soong" name="android_build_soong" remote="bass-core" groups="pdk,tradefed" >
-    <linkfile src="root.bp" dest="Android.bp" />
-    <linkfile src="bootstrap.bash" dest="bootstrap.bash" />
-  </project>
   <project path="device/google/atv" name="android_device_google_atv" remote="bass-core" groups="device,broadcom_pdk,generic_fs,pdk" />
   <project path="device/lineage/atv" name="android_device_lineage_atv" remote="bass-core" />
   <project path="external/mksh" name="android_external_mksh" remote="bass-core" groups="pdk" />
   <project path="external/toybox" name="android_external_toybox" remote="bass-core" />
-  <project path="frameworks/av" name="android_frameworks_av" remote="bass-core" groups="pdk" />
-  <project path="frameworks/base" name="android_frameworks_base" remote="bass-core" groups="pdk-cw-fs,pdk-fs,sysui-studio" />
-  <project path="frameworks/native" name="android_frameworks_native" remote="bass-core" groups="pdk" />
   <project path="hardware/interfaces" name="android_hardware_interfaces" remote="bass-core" groups="pdk,sysui-studio" />
-  <project path="packages/apps/Settings" name="android_packages_apps_Settings" remote="bass-core" groups="pdk-fs" />
-  <project path="packages/modules/Bluetooth" name="android_packages_modules_Bluetooth" remote="bass-core" groups="pdk" />
   <project path="packages/modules/NetworkStack" name="android_packages_modules_NetworkStack" remote="bass-core" groups="pdk-cw-fs,pdk-fs" />
   <project path="prebuilts/abi-dumps/vndk" name="android_prebuilts_abi-dumps_vndk" remote="bass-core" groups="pdk-cw-fs,pdk-fs" />
   <project path="system/apex" name="android_system_apex" remote="bass-core" groups="pdk" />
-  <project path="system/core" name="android_system_core" remote="bass-core" groups="pdk" />
   <project path="system/media" name="android_system_media" remote="bass-core" groups="pdk" />
   <project path="system/linkerconfig" name="android_system_linkerconfig" remote="bass-core" groups="pdk" />
   <project path="system/vold" name="android_system_vold" remote="bass-core" groups="pdk" />
   <project path="system/hardware/interfaces" name="android_system_hardware_interfaces" groups="pdk,sysui-studio" remote="bass-core" />
   <project path="packages/apps/Catapult" name="android_packages_apps_Catapult" remote="bass-core" />
   <project path="packages/apps/TvSettings" name="android_packages_apps_TvSettings" remote="bass-core" groups="pdk-fs" />
-  <project path="vendor/lineage" name="android_vendor_lineage" remote="bass-core" />
 </manifest>
