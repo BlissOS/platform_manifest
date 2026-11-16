@@ -24,5 +24,6 @@
   <project path="bootable/aaropa" name="platform_bootable_aaropa" remote="bos-private" />
   <project path="device/generic/firmware" name="android_device_generic_firmware" remote="bos-private" />
   <project path="device/generic/x86_64_tablet" name="android_device_generic_x86_64_tablet" remote="bos-private" sync-s="true" />
+  <project path="vendor/overlays" name="platform_vendor_overlays" remote="bos-private" />
 
 </manifest>
