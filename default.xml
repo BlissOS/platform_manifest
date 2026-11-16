@@ -1110,5 +1110,6 @@
   <include name="android-x86/03-extras.xml" />
   <include name="android-x86/04-custom.xml" />
   <include name="android-x86/05-modified.xml" />
+  <include name="android-x86/blissos.xml" />
 
 </manifest>

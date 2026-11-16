@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <!-- Everything BlissOS tracks from the private BlissOS-private org.
+       Included last from default.xml so it overrides bliss.xml and the
+       other android-x86 files. Syncing needs SSH access to the org. -->
+  <remote name="bos-private"
+          fetch="ssh://git@github.com/BlissOS-private"
+          revision="xylobium-x86" />
+
+  <!-- BlissRoms forks (snippets/bliss.xml) with the Bass-Core x86 commits
+       cherry-picked on top -->
+  <extend-project name="platform_art" remote="bos-private" revision="xylobium-x86" />
+  <extend-project name="platform_bootable_recovery" remote="bos-private" revision="xylobium-x86" />
+  <extend-project name="platform_build_soong" remote="bos-private" revision="xylobium-x86" />
+  <extend-project name="platform_frameworks_av" remote="bos-private" revision="xylobium-x86" />
+  <extend-project name="platform_frameworks_base" remote="bos-private" revision="xylobium-x86" />
+  <extend-project name="platform_frameworks_native" remote="bos-private" revision="xylobium-x86" />
+  <extend-project name="platform_packages_apps_Settings" remote="bos-private" revision="xylobium-x86" />
+  <extend-project name="platform_packages_modules_Bluetooth" remote="bos-private" revision="xylobium-x86" />
+  <extend-project name="platform_system_core" remote="bos-private" revision="xylobium-x86" />
+
+  <!-- BlissOS-only repos -->
+  <project path="bootable/aaropa" name="platform_bootable_aaropa" remote="bos-private" />
+  <project path="device/generic/firmware" name="android_device_generic_firmware" remote="bos-private" />
+  <project path="device/generic/x86_64_tablet" name="android_device_generic_x86_64_tablet" remote="bos-private" sync-s="true" />
+
+</manifest>

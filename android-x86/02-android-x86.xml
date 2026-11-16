@@ -20,7 +20,6 @@
   <project path="external/iptsd" name="external_iptsd" remote="los-tv-x86" />
 
   <!-- Firmware -->
-  <project path="device/generic/firmware" name="android_device_generic_firmware" remote="bos-private" />
   <project path="vendor/silead/proprietary/firmware" name="vendor_silead_proprietary_firmware" remote="ag-github" revision="master" />
 
   <!-- Graphics -->

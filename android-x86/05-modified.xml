@@ -35,16 +35,4 @@
   <project path="system/hardware/interfaces" name="android_system_hardware_interfaces" groups="pdk,sysui-studio" remote="bass-core" />
   <project path="packages/apps/Catapult" name="android_packages_apps_Catapult" remote="bass-core" />
   <project path="packages/apps/TvSettings" name="android_packages_apps_TvSettings" remote="bass-core" groups="pdk-fs" />
-
-  <!-- BlissRoms forks (snippets/bliss.xml) with the Bass-Core x86 commits
-       cherry-picked on top, tracked from BlissOS-private xylobium-x86. -->
-  <extend-project name="platform_art" remote="bos-private" revision="xylobium-x86" />
-  <extend-project name="platform_bootable_recovery" remote="bos-private" revision="xylobium-x86" />
-  <extend-project name="platform_build_soong" remote="bos-private" revision="xylobium-x86" />
-  <extend-project name="platform_frameworks_av" remote="bos-private" revision="xylobium-x86" />
-  <extend-project name="platform_frameworks_base" remote="bos-private" revision="xylobium-x86" />
-  <extend-project name="platform_frameworks_native" remote="bos-private" revision="xylobium-x86" />
-  <extend-project name="platform_packages_apps_Settings" remote="bos-private" revision="xylobium-x86" />
-  <extend-project name="platform_packages_modules_Bluetooth" remote="bos-private" revision="xylobium-x86" />
-  <extend-project name="platform_system_core" remote="bos-private" revision="xylobium-x86" />
 </manifest>
