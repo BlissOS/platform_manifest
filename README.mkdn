@@ -1,92 +1,107 @@
-<img src="https://imgur.com/jmiT0ss.png">
+<img src="https://i.ibb.co/0VWm25C/Colors-2-OS.png">
 <p align="center">
-<a href="https://blissroms.org">Website</a> |
-<a href="https://downloads.blissroms.org">Download</a> |
+<a href="https://blissos.org">Website</a> |
+<a href="https://sourceforge.net/projects/blissos-x86">Download</a> |
 <a href="https://www.paypal.com/donate/?hosted_button_id=J5SLZ7MQNCT24">Donate</a> |
-<a href="https://docs.blissroms.org">Documentation</a> |
-<a href="https://www.instagram.com/blissroms">Instagram</a> |
-<a href="https://t.me/BlissROM_Updates">Telegram</a>
+<a href="https://docs.blissos.org/">Documentation</a> |
+<a href="https://t.me/blissx86">Telegram</a>
 
-## BlissRoms
+## BlissOS
 
-Download the BlissRoms source code, based on [AOSP](https://android.googlesource.com) & [LineageOS](https://github.com/LineageOS/android)
+Download the BlissOS source code, based on [AOSP](https://android.googlesource.com) & [Android-x86](http://android-x86.org/)
 
 ---------------------------------------------------
 
 Please read the [AOSP building instructions](http://source.android.com/source/index.html) before proceeding.
 
 -----------------------
-## What you need to build [BlissRoms](https://github.com/BlissROMs/platform_manifest)
-
+## What you need to build BlissOS
 
     Latest Ubuntu LTS Releases https://www.ubuntu.com/download/server
-    Decent CPU (Dual Core or better for a faster performance)
-    8GB RAM (16GB for Virtual Machine)
-    250GB Hard Drive (about 170GB for the Repo and then building space needed)
-  
------------------------
+    Decent CPU (16 Cores or better for a faster performance)
+    16GB RAM (32GB for Virtual Machine)
+    350GB+ Hard Drive (about 170GB for the Repo and then building space needed)
 
-Installing Java 8
-
-    sudo add-apt-repository ppa:openjdk/ppa
-    sudo apt-get update && upgrade
-    sudo apt-get install openjdk-8-jdk
-    update-alternatives --config java  (make sure Java 8 is selected)
-    update-alternatives --config javac (make sure Java 8 is selected)
-    reboot
-    
 -----------------------
 
 ## Grabbing Dependencies
 
-    sudo apt-get install git-core gnupg flex bison gperf build-essential zip curl zlib1g-dev gcc-multilib g++-multilib libc6-dev-i386  lib32ncurses5-dev x11proto-core-dev libx11-dev lib32z-dev ccache libgl1-mesa-dev libxml2-utils xsltproc unzip squashfs-tools python-mako libssl-dev ninja-build lunzip syslinux syslinux-utils gettext genisoimage gettext bc xorriso xmlstarlet git-lfs
+    sudo apt-get install git-core gnupg flex bison gperf build-essential zip curl zlib1g-dev gcc-multilib g++-multilib libc6-dev-i386 lib32ncurses-dev x11proto-core-dev libx11-dev lib32z-dev ccache libgl1-mesa-dev libxml2-utils xsltproc unzip squashfs-tools python3-mako libssl-dev ninja-build lunzip syslinux syslinux-utils gettext genisoimage bc xorriso xmlstarlet meson glslang-tools git-lfs libncurses6 libncurses6:i386 libelf-dev aapt zstd rdfind nasm
+
+### Rust toolchain (required for Mesa / kernel)
+
+Rust toolchain and related host programs are required. Install them with [rustup](https://www.rust-lang.org/tools/install), not the distro packages:
+
+    sudo apt remove rustc bindgen cargo -y
+    # then install rustup from https://www.rust-lang.org/tools/install
+
+After rustup is installed:
+
+    cargo install cargo-ndk
+    cargo install --version 0.69.1 bindgen-cli
+    cargo install cbindgen
+
+Mesa's AOSPEXT configure (and multilib x86 builds) need Android `rust-std` targets on the **same toolchain that `rustc` resolves to** (targets are per-toolchain, not global):
+
+    # Prefer installing against the active/default toolchain explicitly:
+    rustup default   # note the active name, e.g. 1.93.1-x86_64-unknown-linux-gnu
+    rustup target add --toolchain "$(rustup default | awk '{print $1}')" \
+        x86_64-linux-android \
+        i686-linux-android \
+        aarch64-linux-android \
+        armv7-linux-androideabi
+
+`x86_64-linux-android` and `i686-linux-android` are required for `bliss_x86_64_tablet` (64-bit and 32-bit Mesa). The ARM targets are recommended if you also build ARM products from the same host.
+
+Verify what the build will see:
+
+    rustc --version
+    rustup target list --installed
+    rustc --target x86_64-linux-android --print target-libdir
+
+`cbindgen` must be on `PATH` (Mesa puts `~/.cargo/bin` first). Alternatively:
+
+    sudo apt install cbindgen
+
+### Ubuntu 24.04+ libncurses5 workarounds
+
+Ubuntu 24.04+ removed libncurses5. Symlink libncurses6 if older host tools still need `.so.5` names.
+
+!!! WARNING: These commands modify `/lib`; proceed with caution.
+
+    sudo ln -s /lib/x86_64-linux-gnu/libncurses.so.6 /lib/x86_64-linux-gnu/libncurses.so.5
+    sudo ln -s /lib/x86_64-linux-gnu/libncursesw.so.6 /lib/x86_64-linux-gnu/libncursesw.so.5
+    sudo ln -s /lib/x86_64-linux-gnu/libtinfo.so.6 /lib/x86_64-linux-gnu/libtinfo.so.5
+    sudo ln -s /lib/i386-linux-gnu/libncurses.so.6 /lib/i386-linux-gnu/libncurses.so.5
+    sudo ln -s /lib/i386-linux-gnu/libncursesw.so.6 /lib/i386-linux-gnu/libncursesw.so.5
+    sudo ln -s /lib/i386-linux-gnu/libtinfo.so.6 /lib/i386-linux-gnu/libtinfo.so.5
+
+On Ubuntu 26.04+, prefer installing the Jammy `libncurses5` / `libtinfo5` debs instead of only symlinks when older RenderScript/LLVM host binaries fail to load `libncurses.so.5`.
 
 ## Initializing Repository
 
 **Repo initialization**
-   
-    repo init -u https://github.com/BlissRoms/platform_manifest.git -b xylobium --git-lfs
+
+    repo init -u git@github.com:BlissOS-private/platform_manifest.git -b xylobium-x86 --git-lfs
 
 **Sync repo**
 
-    repo sync -c --force-sync --no-tags --no-clone-bundle -j10 --optimized-fetch --prune
+    repo sync -c --force-sync --no-tags --no-clone-bundle -j$(nproc --all) --optimized-fetch --prune
 
 ## Options
 
-	BLISS_BUILD_VARIANT - (vanilla, foss, microg) - We currently use this to specify what type of extra apps and services to include in the build. 
+	BLISS_BUILD_VARIANT - (vanilla, foss, microg, gapps) - Extra apps/services to include.
 ***Note: Default BLISS_BUILD_VARIANT is VANILLA.***
 
 ## Building
 
      . build/envsetup.sh
+     lunch bliss_x86_64_tablet-userdebug
+     m
+
+Or via blissify when available for the product:
+
      blissify options deviceCodename
-     
 
-**Options:**
-```
--h | --help: Shows the help dialog
--c | --clean: Clean up before running the build
--d | --devclean: Clean up device only before running the build
--v | --vanilla: Build with no added app store solution **default option**
--f | --foss: build with FOSS (arm64-v8a) app store solutions added **requires vendor/foss**
--m | --microg: Build with MicroG
-```
-
-**Examples:**
-
-- **To build with FOSS**
-```
-     blissify -f deviceCodename
-```
-
-- **To build deviceclean**
-```
-     blissify -d deviceCodename
-```
-
-**This method is also backwards compatible with the legacy blissify command also**
-```
-     blissify deviceCodename
-```
 ## Report build issues
-- You can reach us via [Telegram (BlissRoms Build Support)](https://t.me/Team_Bliss_Build_Support)
+- You can reach us via [Telegram (Android™-Generic (x86 PC) Community Development)](https://t.me/androidgenericpc)
