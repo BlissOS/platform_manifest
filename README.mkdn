@@ -78,6 +78,14 @@ Ubuntu 24.04+ removed libncurses5. Symlink libncurses6 if older host tools still
 
 On Ubuntu 26.04+, prefer installing the Jammy `libncurses5` / `libtinfo5` debs instead of only symlinks when older RenderScript/LLVM host binaries fail to load `libncurses.so.5`.
 
+### Ubuntu 26.04+ Mesa `libxml2.so.2`
+
+Ubuntu 26.04 only provides `libxml2.so.16`. Mesa's bundled `mesa_clc` still needs `libxml2.so.2` (and `libicuuc.so.74`). After syncing the tree:
+
+    prebuilts/mesa-build-deps/install-ubuntu26-compat-libs.sh
+
+That stages Noble `libxml2` / `libicu74` into `prebuilts/mesa-build-deps/root/lib64` (used via the wrapper's `LD_LIBRARY_PATH`).
+
 ## Initializing Repository
 
 **Repo initialization**
