@@ -20,11 +20,11 @@
   <extend-project name="platform_system_core" remote="bos-private" revision="xylobium-x86" />
   <extend-project name="platform_vendor_bliss" remote="bos-private" revision="xylobium-x86" />
 
-  <!-- BlissOS-only repos -->
+  <!-- BlissOS-only repos (public BlissOS where dual-licensed AGPL+Commercial) -->
   <project path="bootable/aaropa" name="platform_bootable_aaropa" remote="bos-private" />
   <project path="device/generic/firmware" name="android_device_generic_firmware" remote="bos-private" />
-  <project path="device/generic/x86_64_tablet" name="android_device_generic_x86_64_tablet" remote="bos-private" sync-s="true" />
-  <project path="vendor/overlays" name="platform_vendor_overlays" remote="bos-private" />
+  <project path="device/generic/x86_64_tablet" name="BlissOS/android_device_generic_x86_64_tablet" remote="ghub" revision="xylobium-x86" sync-s="true" />
+  <project path="vendor/overlays" name="BlissOS/platform_vendor_overlays" remote="ghub" revision="xylobium-x86" />
 
   <!-- Dual Shade + retro-style (theme packs, tablet system bar, Glass). Open-source Bliss-Bass. -->
   <project path="vendor/dual-shade" name="Bliss-Bass/dual-shade" remote="ghub" revision="main" />
