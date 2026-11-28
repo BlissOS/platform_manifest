@@ -26,4 +26,8 @@
   <project path="device/generic/x86_64_tablet" name="android_device_generic_x86_64_tablet" remote="bos-private" sync-s="true" />
   <project path="vendor/overlays" name="platform_vendor_overlays" remote="bos-private" />
 
+  <!-- Dual Shade + retro-style (theme packs, tablet system bar, Glass). Open-source Bliss-Bass. -->
+  <project path="vendor/dual-shade" name="Bliss-Bass/dual-shade" remote="ghub" revision="main" />
+  <project path="vendor/retro-style" name="Bliss-Bass/retro-style" remote="ghub" revision="main" />
+
 </manifest>
