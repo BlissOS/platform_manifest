@@ -27,6 +27,7 @@
   <project name="Bliss-Bass/external_thermal_daemon" path="external/thermal_daemon" remote="ghub" revision="d7f9d99e8a517d541a1766d378eda41daf15f66f" upstream="master" dest-branch="master"/>
   <project name="Bliss-Bass/retro-style" path="vendor/retro-style" remote="ghub" revision="bcd608a884aeee6e7e663c001d3c5705a82b1d41" upstream="main" dest-branch="main"/>
   <project name="BlissOS/android_device_generic_x86_64_tablet" path="device/generic/x86_64_tablet" remote="ghub" revision="73323c1f23bf049b2bc33b498ea7e003612d60a5" upstream="xylobium-x86" dest-branch="xylobium-x86" sync-s="true"/>
+  <project name="BlissOS/android_frameworks_base" path="frameworks/base" remote="ghub" revision="618c2a3307b1e22a7703607691fdcc9ab3f3412f" upstream="xylobium-x86" dest-branch="xylobium-x86" groups="pdk-cw-fs,pdk-fs,sysui-studio"/>
   <project name="BlissOS/platform_vendor_overlays" path="vendor/overlays" remote="ghub" revision="0d4769e4653b3da81aef821ed2ea266359967ce8" upstream="xylobium-x86" dest-branch="xylobium-x86"/>
   <project name="BlissOS/vendor_gapps" path="vendor/gapps" remote="ghub" revision="79a1582600093468e9c489f44da06cc9558b68bb" upstream="cinnamonbun" dest-branch="cinnamonbun"/>
   <project name="CLI11" path="external/CLI11" remote="ag-github" revision="acbe22e407f38c1e506187d9e18388c24a4434df" upstream="aosp" dest-branch="aosp"/>
@@ -1247,7 +1248,6 @@
   <project name="platform_device_bliss_sepolicy" path="device/bliss/sepolicy" remote="BlissRoms" revision="ebef38bda190fd1a42b720a0aa7beb9639963f85" upstream="xylobium" dest-branch="xylobium"/>
   <project name="platform_external_libdrm" path="external/libdrm" remote="bass-core" revision="2273aaa1c9a5e84822edf3036220cbe53e190d56" upstream="lineage-24.0" dest-branch="lineage-24.0"/>
   <project name="platform_frameworks_av" path="frameworks/av" remote="bos" revision="2b6db57811bc06f0cbaa3d3e13d09e17dc4daf70" upstream="xylobium-x86" dest-branch="xylobium-x86" groups="pdk,sysui-studio"/>
-  <project name="platform_frameworks_base" path="frameworks/base" remote="bos-private" revision="618c2a3307b1e22a7703607691fdcc9ab3f3412f" upstream="xylobium-x86" dest-branch="xylobium-x86" groups="pdk-cw-fs,pdk-fs,sysui-studio"/>
   <project name="platform_frameworks_libs_systemui" path="frameworks/libs/systemui" remote="BlissRoms" revision="2957935a8636d87079608608aa17cb339c5e9532" upstream="xylobium" dest-branch="xylobium" groups="pdk-cw-fs,pdk-fs,sysui-studio"/>
   <project name="platform_frameworks_native" path="frameworks/native" remote="bos" revision="784e639d47eb138074664204039aa35c0deba5b6" upstream="xylobium-x86" dest-branch="xylobium-x86" groups="pdk,sysui-studio"/>
   <project name="platform_hardware_bliss_interfaces" path="hardware/bliss/interfaces" remote="BlissRoms" revision="e38d871169613c19273f0348f7726c5119fd0b5b" upstream="xylobium" dest-branch="xylobium"/>
