@@ -11,7 +11,6 @@
   <remote name="bd" fetch="https://github.com/boringdroid"/>
   <remote name="bliss-infra" fetch="ssh://git@github.com/BlissLabs-Infra" revision="xylobium"/>
   <remote name="bos" fetch="https://github.com/BlissOS" revision="xylobium-x86"/>
-  <remote name="bos-private" fetch="ssh://git@github.com/BlissOS-private" revision="xylobium-x86"/>
   <remote name="ghub" fetch="https://github.com/"/>
   <remote name="github" fetch=".." review="review.lineageos.org"/>
   <remote name="gl" fetch="https://gitlab.com"/>
@@ -274,7 +273,6 @@
   <project name="LineageOS/android_vendor_qcom_opensource_wfd-commonsys" path="vendor/qcom/opensource/commonsys/wfd" revision="b54a2fce355046c790949e9ec3445a7065dc5665" upstream="refs/heads/lineage-24.0" dest-branch="refs/heads/lineage-24.0" groups="kaanapali-video,qcom"/>
   <project name="LineageOS/scripts" path="lineage/scripts" revision="c2af5e2999162edce555ac267783eb4009fe450e" upstream="main" dest-branch="main" groups="tools"/>
   <project name="android_bionic" path="bionic" remote="bass-core" revision="d9018defa58920ad0c06bd4efc3b8d84f76d92b3" upstream="lineage-24.0" dest-branch="lineage-24.0" groups="pdk"/>
-  <project name="android_device_generic_firmware" path="device/generic/firmware" remote="bos-private" revision="d164a343ae6cc3bf067dd4878debcabe159a9ab9" upstream="xylobium-x86" dest-branch="xylobium-x86"/>
   <project name="android_device_google_atv" path="device/google/atv" remote="bass-core" revision="2452b979cb39c7606ae4e210f49e28fb943fcf45" upstream="lineage-24.0" dest-branch="lineage-24.0" groups="broadcom_pdk,device,generic_fs,pdk"/>
   <project name="android_device_lineage_atv" path="device/lineage/atv" remote="bass-core" revision="9a90c36cba703b69ce9778bf67c6f08abb36de10" upstream="lineage-24.0" dest-branch="lineage-24.0"/>
   <project name="android_external_ffmpeg" path="external/ffmpeg" remote="ag-github" revision="ebd9a7f4f4301919e1c6bf4470788d897d0c633e" upstream="release/7.1/14-x86" dest-branch="release/7.1/14-x86"/>
@@ -308,6 +306,7 @@
   <project name="device/google/sdv_display_safety" remote="aosp" revision="0971a46741bd2931c8c506e0afe950348af7c1d4" upstream="refs/tags/android-17.0.0_r1" dest-branch="refs/tags/android-17.0.0_r1" groups="pdk,swcar" clone-depth="1"/>
   <project name="device/google/trout" remote="aosp" revision="26ebd2c5706f28ec3a925b3b7f133a7b575abded" upstream="refs/tags/android-17.0.0_r1" dest-branch="refs/tags/android-17.0.0_r1" groups="device,pdk" clone-depth="1"/>
   <project name="device/sample" remote="aosp" revision="035858697891c2e1079255ef33656663618037a1" upstream="refs/tags/android-17.0.0_r1" dest-branch="refs/tags/android-17.0.0_r1" groups="pdk"/>
+  <project name="device_generic_firmware" path="device/generic/firmware" remote="ag-github" revision="d164a343ae6cc3bf067dd4878debcabe159a9ab9" upstream="xylobium-x86" dest-branch="xylobium-x86"/>
   <project name="eigen" path="external/eigen3" remote="ag-github" revision="9096d83fcb88a2bb80a37417d389972c3c766226" upstream="android" dest-branch="android"/>
   <project name="exTernal_kernel-drivers" path="external/kernel-drivers" remote="ag-github" revision="ca5f05319a4fac195d463044ece343305b9c44b9" upstream="6.6" dest-branch="6.6" sync-s="true"/>
   <project name="external_alsa-lib" path="external/alsa-lib" remote="bass-core" revision="2ddb3744ce78886e87e18454d1d32a24ee86be9a" upstream="lineage-24.0" dest-branch="lineage-24.0"/>

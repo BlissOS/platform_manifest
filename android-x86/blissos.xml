@@ -5,11 +5,6 @@
           fetch="https://github.com/BlissOS"
           revision="xylobium-x86" />
 
-  <!-- firmware stays bos-private until android-generic carries the xylobium tip. -->
-  <remote name="bos-private"
-          fetch="ssh://git@github.com/BlissOS-private"
-          revision="xylobium-x86" />
-
   <!-- BlissRoms forks (snippets/bliss.xml) with Bass-Core x86 commits on top.
        Retargeted to public BlissOS where xylobium-x86 is published. -->
   <extend-project name="platform_art" remote="bos" revision="xylobium-x86" />
@@ -30,8 +25,8 @@
   <!-- aaropa: Ananda-Aropa upstream on xylobium-x86 only (no main). -->
   <project path="bootable/aaropa" name="Ananda-Aropa/bootable_aaropa" remote="ghub" revision="xylobium-x86" />
 
-  <!-- firmware: stay on AG long-term; bos-private until android-generic has the tip. -->
-  <project path="device/generic/firmware" name="android_device_generic_firmware" remote="bos-private" />
+  <!-- firmware: android-generic on xylobium-x86 (main left untouched). -->
+  <project path="device/generic/firmware" name="device_generic_firmware" remote="ag-github" revision="xylobium-x86" />
 
   <!-- Public BlissOS (AGPL+Commercial where applicable) -->
   <project path="device/generic/x86_64_tablet" name="BlissOS/android_device_generic_x86_64_tablet" remote="ghub" revision="xylobium-x86" sync-s="true" />
