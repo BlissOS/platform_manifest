@@ -1,24 +1,31 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <manifest>
-  <!-- Everything BlissOS tracks from the private BlissOS-private org.
-       Included last from default.xml so it overrides bliss.xml and the
-       other android-x86 files. Syncing needs SSH access to the org. -->
+  <!-- Public BlissOS org (xylobium-x86). Prefer this over BlissOS-private. -->
+  <remote name="bos"
+          fetch="https://github.com/BlissOS"
+          revision="xylobium-x86" />
+
+  <!-- Remaining private mirrors: fwb + Settings still hit GitHub pack/file
+       limits on a direct push; aaropa + firmware stay on AG/Aaropa long-term
+       and keep bos-private until those orgs carry the tip. -->
   <remote name="bos-private"
           fetch="ssh://git@github.com/BlissOS-private"
           revision="xylobium-x86" />
 
-  <!-- BlissRoms forks (snippets/bliss.xml) with the Bass-Core x86 commits
-       cherry-picked on top -->
-  <extend-project name="platform_art" remote="bos-private" revision="xylobium-x86" />
-  <extend-project name="platform_bootable_recovery" remote="bos-private" revision="xylobium-x86" />
-  <extend-project name="platform_build_soong" remote="bos-private" revision="xylobium-x86" />
-  <extend-project name="platform_frameworks_av" remote="bos-private" revision="xylobium-x86" />
+  <!-- BlissRoms forks (snippets/bliss.xml) with Bass-Core x86 commits on top.
+       Retargeted to public BlissOS where xylobium-x86 is published. -->
+  <extend-project name="platform_art" remote="bos" revision="xylobium-x86" />
+  <extend-project name="platform_bootable_recovery" remote="bos" revision="xylobium-x86" />
+  <extend-project name="platform_build_soong" remote="bos" revision="xylobium-x86" />
+  <extend-project name="platform_frameworks_av" remote="bos" revision="xylobium-x86" />
+  <extend-project name="platform_frameworks_native" remote="bos" revision="xylobium-x86" />
+  <extend-project name="platform_packages_modules_Bluetooth" remote="bos" revision="xylobium-x86" />
+  <extend-project name="platform_system_core" remote="bos" revision="xylobium-x86" />
+  <extend-project name="platform_vendor_bliss" remote="bos" revision="xylobium-x86" />
+
+  <!-- Still BlissOS-private until web-fork / size workaround lands. -->
   <extend-project name="platform_frameworks_base" remote="bos-private" revision="xylobium-x86" />
-  <extend-project name="platform_frameworks_native" remote="bos-private" revision="xylobium-x86" />
   <extend-project name="platform_packages_apps_Settings" remote="bos-private" revision="xylobium-x86" />
-  <extend-project name="platform_packages_modules_Bluetooth" remote="bos-private" revision="xylobium-x86" />
-  <extend-project name="platform_system_core" remote="bos-private" revision="xylobium-x86" />
-  <extend-project name="platform_vendor_bliss" remote="bos-private" revision="xylobium-x86" />
 
   <!-- aaropa + firmware: stay on Android-Generic / Aaropa (universal AG), not BlissOS.
        Still synced from bos-private xylobium-x86 until those orgs carry the tip. -->

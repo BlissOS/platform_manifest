@@ -10,6 +10,7 @@
   <remote name="bass-core" fetch="https://github.com/los-tv-x86" revision="lineage-24.0"/>
   <remote name="bd" fetch="https://github.com/boringdroid"/>
   <remote name="bliss-infra" fetch="ssh://git@github.com/BlissLabs-Infra" revision="xylobium"/>
+  <remote name="bos" fetch="https://github.com/BlissOS" revision="xylobium-x86"/>
   <remote name="bos-private" fetch="ssh://git@github.com/BlissOS-private" revision="xylobium-x86"/>
   <remote name="ghub" fetch="https://github.com/"/>
   <remote name="github" fetch=".." review="review.lineageos.org"/>
@@ -1228,9 +1229,9 @@
   <project name="platform/tools/tradefederation/prebuilts" path="tools/tradefederation/prebuilts" remote="aosp" revision="cff1e97158caa95de4919a38abf6f3ac10409f37" upstream="refs/tags/android-17.0.0_r1" dest-branch="refs/tags/android-17.0.0_r1" groups="pdk,tradefed" clone-depth="1"/>
   <project name="platform/tools/treble" path="tools/treble" remote="aosp" revision="07f855c5b283a77b04617322aea8990d9d3cdf52" upstream="refs/tags/android-17.0.0_r1" dest-branch="refs/tags/android-17.0.0_r1" groups="pdk,tools"/>
   <project name="platform/tools/trebuchet" path="tools/trebuchet" remote="aosp" revision="fb475730e55c847362a51b1978b16a633267deb9" upstream="refs/tags/android-17.0.0_r1" dest-branch="refs/tags/android-17.0.0_r1" groups="cts,pdk,pdk-cw-fs,pdk-fs,tools"/>
-  <project name="platform_art" path="art" remote="bos-private" revision="450109bed10972a92bafdc4966c15bea599abbaf" upstream="xylobium-x86" dest-branch="xylobium-x86" groups="pdk"/>
-  <project name="platform_bootable_aaropa" path="bootable/aaropa" remote="bos-private" revision="4acd1b748231ba2d959f4ce92d832cad4fe54478" upstream="xylobium-x86" dest-branch="xylobium-x86"/>
-  <project name="platform_bootable_recovery" path="bootable/recovery" remote="bos-private" revision="6bfd9303bfc3108d73ba1c5d387426a2c102b26c" upstream="xylobium-x86" dest-branch="xylobium-x86" groups="pdk"/>
+  <project name="platform_art" path="art" remote="bos" revision="450109bed10972a92bafdc4966c15bea599abbaf" upstream="xylobium-x86" dest-branch="xylobium-x86" groups="pdk"/>
+  <project name="platform_bootable_aaropa" path="bootable/aaropa" remote="bos-private" revision="44581df39c9b63f1172daa9a13a024b88902be5c" upstream="xylobium-x86" dest-branch="xylobium-x86"/>
+  <project name="platform_bootable_recovery" path="bootable/recovery" remote="bos" revision="6bfd9303bfc3108d73ba1c5d387426a2c102b26c" upstream="xylobium-x86" dest-branch="xylobium-x86" groups="pdk"/>
   <project name="platform_build_make" path="build/make" remote="BlissRoms" revision="88c354eb379eb8f9627651dc124b35e86253a8d3" upstream="xylobium" dest-branch="xylobium" groups="pdk,sysui-studio">
     <linkfile src="CleanSpec.mk" dest="build/CleanSpec.mk"/>
     <linkfile src="buildspec.mk.default" dest="build/buildspec.mk.default"/>
@@ -1239,16 +1240,16 @@
     <linkfile src="target" dest="build/target"/>
     <linkfile src="tools" dest="build/tools"/>
   </project>
-  <project name="platform_build_soong" path="build/soong" remote="bos-private" revision="d3af3eba16efd1731ef0321cc0c5647aa1909cd9" upstream="xylobium-x86" dest-branch="xylobium-x86" groups="pdk,sysui-studio,tradefed">
+  <project name="platform_build_soong" path="build/soong" remote="bos" revision="d3af3eba16efd1731ef0321cc0c5647aa1909cd9" upstream="xylobium-x86" dest-branch="xylobium-x86" groups="pdk,sysui-studio,tradefed">
     <linkfile src="root.bp" dest="Android.bp"/>
     <linkfile src="bootstrap.bash" dest="bootstrap.bash"/>
   </project>
   <project name="platform_device_bliss_sepolicy" path="device/bliss/sepolicy" remote="BlissRoms" revision="ebef38bda190fd1a42b720a0aa7beb9639963f85" upstream="xylobium" dest-branch="xylobium"/>
   <project name="platform_external_libdrm" path="external/libdrm" remote="bass-core" revision="2273aaa1c9a5e84822edf3036220cbe53e190d56" upstream="lineage-24.0" dest-branch="lineage-24.0"/>
-  <project name="platform_frameworks_av" path="frameworks/av" remote="bos-private" revision="2b6db57811bc06f0cbaa3d3e13d09e17dc4daf70" upstream="xylobium-x86" dest-branch="xylobium-x86" groups="pdk,sysui-studio"/>
+  <project name="platform_frameworks_av" path="frameworks/av" remote="bos" revision="2b6db57811bc06f0cbaa3d3e13d09e17dc4daf70" upstream="xylobium-x86" dest-branch="xylobium-x86" groups="pdk,sysui-studio"/>
   <project name="platform_frameworks_base" path="frameworks/base" remote="bos-private" revision="618c2a3307b1e22a7703607691fdcc9ab3f3412f" upstream="xylobium-x86" dest-branch="xylobium-x86" groups="pdk-cw-fs,pdk-fs,sysui-studio"/>
   <project name="platform_frameworks_libs_systemui" path="frameworks/libs/systemui" remote="BlissRoms" revision="2957935a8636d87079608608aa17cb339c5e9532" upstream="xylobium" dest-branch="xylobium" groups="pdk-cw-fs,pdk-fs,sysui-studio"/>
-  <project name="platform_frameworks_native" path="frameworks/native" remote="bos-private" revision="784e639d47eb138074664204039aa35c0deba5b6" upstream="xylobium-x86" dest-branch="xylobium-x86" groups="pdk,sysui-studio"/>
+  <project name="platform_frameworks_native" path="frameworks/native" remote="bos" revision="784e639d47eb138074664204039aa35c0deba5b6" upstream="xylobium-x86" dest-branch="xylobium-x86" groups="pdk,sysui-studio"/>
   <project name="platform_hardware_bliss_interfaces" path="hardware/bliss/interfaces" remote="BlissRoms" revision="e38d871169613c19273f0348f7726c5119fd0b5b" upstream="xylobium" dest-branch="xylobium"/>
   <project name="platform_hardware_gps" path="hardware/gps" remote="los-tv-x86" revision="b513654387a1cbbee9c91f21629f495f73ec5994" upstream="lineage-23.2" dest-branch="lineage-23.2"/>
   <project name="platform_hardware_intel_common_vaapi" path="hardware/intel/common/vaapi" remote="ag-github" revision="2c78afdf91a74f825c229545c83de30c624c87b8" upstream="14-x86" dest-branch="14-x86"/>
@@ -1298,15 +1299,15 @@
   <project name="platform_packages_apps_Stk" path="packages/apps/Stk" remote="BlissRoms" revision="a3f8efeaf330d6fada12ab188f09221d457ecfe3" upstream="xylobium" dest-branch="xylobium" groups="apps_stk,pdk-fs"/>
   <project name="platform_packages_apps_ThemePicker" path="packages/apps/ThemePicker" remote="BlissRoms" revision="139b81cd97be7dcf1cd15909f05e8701540070a0" upstream="xylobium" dest-branch="xylobium" groups="pdk-fs,sysui-studio"/>
   <project name="platform_packages_apps_Twelve" path="packages/apps/Twelve" remote="BlissRoms" revision="64821ebd89c225b5ea4354166ec7fb38babe435b" upstream="xylobium" dest-branch="xylobium"/>
-  <project name="platform_packages_modules_Bluetooth" path="packages/modules/Bluetooth" remote="bos-private" revision="e2924fbfad52e9094a52cbbc518a1e25baca1415" upstream="xylobium-x86" dest-branch="xylobium-x86" groups="pdk"/>
+  <project name="platform_packages_modules_Bluetooth" path="packages/modules/Bluetooth" remote="bos" revision="e2924fbfad52e9094a52cbbc518a1e25baca1415" upstream="xylobium-x86" dest-branch="xylobium-x86" groups="pdk"/>
   <project name="platform_packages_modules_Connectivity" path="packages/modules/Connectivity" remote="BlissRoms-GitLab" revision="87280ec8a850f7e8464b1dd8b1454c3327dd56c4" upstream="xylobium" dest-branch="xylobium" groups="pdk-cw-fs,pdk-fs"/>
   <project name="platform_packages_modules_Wifi" path="packages/modules/Wifi" remote="BlissRoms" revision="1a56622cfeec09f2a0c07963515d58adcf7bc433" upstream="xylobium" dest-branch="xylobium" groups="pdk-cw-fs,pdk-fs,sysui-studio"/>
   <project name="platform_packages_overlays_Bliss" path="packages/overlays/Bliss" remote="BlissRoms" revision="2e27e4bd5f3760cb37bd48d0146de47430f3b804" upstream="xylobium" dest-branch="xylobium"/>
   <project name="platform_packages_services_OmniJaws" path="packages/services/OmniJaws" remote="BlissRoms" revision="458112bbf1a6ead02c585dff4a2cf4f8202786cf" upstream="xylobium" dest-branch="xylobium"/>
   <project name="platform_packages_services_Telecomm" path="packages/services/Telecomm" remote="BlissRoms" revision="578142e3d42f57c97239ed281150a789f510f4b6" upstream="xylobium" dest-branch="xylobium" groups="pdk-cw-fs,pdk-fs"/>
-  <project name="platform_system_core" path="system/core" remote="bos-private" revision="daddc0b8d46845c2ce78b8e2d8ce765b93993bd4" upstream="xylobium-x86" dest-branch="xylobium-x86" groups="pdk"/>
+  <project name="platform_system_core" path="system/core" remote="bos" revision="daddc0b8d46845c2ce78b8e2d8ce765b93993bd4" upstream="xylobium-x86" dest-branch="xylobium-x86" groups="pdk"/>
   <project name="platform_system_sepolicy" path="system/sepolicy" remote="BlissRoms" revision="8a68b21ffb51bba1599e3bc3a375495c0f94f220" upstream="xylobium" dest-branch="xylobium" groups="pdk"/>
-  <project name="platform_vendor_bliss" path="vendor/bliss" remote="bos-private" revision="3d614e42f701b6df12d2fb1db93cd76769d446a5" upstream="xylobium-x86" dest-branch="xylobium-x86"/>
+  <project name="platform_vendor_bliss" path="vendor/bliss" remote="bos" revision="3d614e42f701b6df12d2fb1db93cd76769d446a5" upstream="xylobium-x86" dest-branch="xylobium-x86"/>
   <project name="platform_vendor_extras" path="vendor/extras" remote="BlissRoms-GitLab" revision="e77b97f73d9a0f57f6c8003653fcfeae618190c9" upstream="xylobium" dest-branch="xylobium"/>
   <project name="spdlog" path="external/spdlog" remote="ag-github" revision="4bafc51d3132ebcd40cb7039279dfb50550b6cd1" upstream="v1.x" dest-branch="v1.x"/>
   <project name="toolchain/pgo-profiles" remote="aosp" revision="44bae3346df2d8657cde54a5ee069067d607e689" upstream="refs/tags/android-17.0.0_r1" dest-branch="refs/tags/android-17.0.0_r1" groups="pdk" clone-depth="1"/>
