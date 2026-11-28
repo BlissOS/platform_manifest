@@ -5,8 +5,7 @@
           fetch="https://github.com/BlissOS"
           revision="xylobium-x86" />
 
-  <!-- Settings still hits the 2GiB pack limit on a direct push to BlissOS.
-       aaropa + firmware stay on AG/Aaropa long-term; bos-private until then. -->
+  <!-- firmware stays bos-private until android-generic carries the xylobium tip. -->
   <remote name="bos-private"
           fetch="ssh://git@github.com/BlissOS-private"
           revision="xylobium-x86" />
@@ -22,16 +21,16 @@
   <extend-project name="platform_system_core" remote="bos" revision="xylobium-x86" />
   <extend-project name="platform_vendor_bliss" remote="bos" revision="xylobium-x86" />
 
-  <!-- fwb: web-forked as android_frameworks_base (not platform_*) to bypass pack limits. -->
+  <!-- fwb + Settings: web-forked as android_* (not platform_*) to bypass pack limits. -->
   <remove-project name="platform_frameworks_base" />
   <project path="frameworks/base" name="BlissOS/android_frameworks_base" remote="ghub" revision="xylobium-x86" groups="pdk-cw-fs,pdk-fs,sysui-studio" />
+  <remove-project name="platform_packages_apps_Settings" />
+  <project path="packages/apps/Settings" name="BlissOS/android_packages_apps_Settings" remote="ghub" revision="xylobium-x86" groups="pdk-cw-tvc,pdk-fs,sysui-studio" />
 
-  <!-- Settings: still BlissOS-private (2GiB pack on push to BlissOS). -->
-  <extend-project name="platform_packages_apps_Settings" remote="bos-private" revision="xylobium-x86" />
+  <!-- aaropa: Ananda-Aropa upstream on xylobium-x86 only (no main). -->
+  <project path="bootable/aaropa" name="Ananda-Aropa/bootable_aaropa" remote="ghub" revision="xylobium-x86" />
 
-  <!-- aaropa + firmware: stay on Android-Generic / Aaropa (universal AG), not BlissOS.
-       Still synced from bos-private xylobium-x86 until those orgs carry the tip. -->
-  <project path="bootable/aaropa" name="platform_bootable_aaropa" remote="bos-private" />
+  <!-- firmware: stay on AG long-term; bos-private until android-generic has the tip. -->
   <project path="device/generic/firmware" name="android_device_generic_firmware" remote="bos-private" />
 
   <!-- Public BlissOS (AGPL+Commercial where applicable) -->
