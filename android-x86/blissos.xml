@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <manifest>
-  <!-- Public BlissOS org (xylobium-x86). Prefer this over BlissOS-private. -->
+  <!-- Public BlissOS org (xylobium-x86). -->
   <remote name="bos"
           fetch="https://github.com/BlissOS"
           revision="xylobium-x86" />
 
   <!-- BlissRoms forks (snippets/bliss.xml) with Bass-Core x86 commits on top.
-       Retargeted to public BlissOS where xylobium-x86 is published. -->
+       Hosted on BlissOS xylobium-x86. -->
   <extend-project name="platform_art" remote="bos" revision="xylobium-x86" />
   <extend-project name="platform_bootable_recovery" remote="bos" revision="xylobium-x86" />
   <extend-project name="platform_build_soong" remote="bos" revision="xylobium-x86" />
