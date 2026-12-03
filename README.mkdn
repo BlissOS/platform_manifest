@@ -17,10 +17,32 @@ Please read the [AOSP building instructions](http://source.android.com/source/in
 -----------------------
 ## What you need to build BlissOS
 
-    Latest Ubuntu LTS Releases https://www.ubuntu.com/download/server
-    Decent CPU (16 Cores or better for a faster performance)
-    16GB RAM (32GB for Virtual Machine)
-    350GB+ Hard Drive (about 170GB for the Repo and then building space needed)
+Google's current AOSP workstation guidance (Android 9+): a 64-bit x86 Linux host,
+**at least 64 GB RAM**, and **about 400 GB free disk** (roughly 250 GB for the
+checkout plus 150 GB to build). See
+[AOSP hardware requirements](https://source.android.com/docs/setup/start/requirements).
+Google cites ~40 minutes for a full build on a 72-core / 64 GB machine, versus
+~6 hours on a 6-core / 64 GB machine.
+
+### Practical expectations for individuals
+
+Bliss OS x86 (ISO + optional OTA) is a full platform tree. Plan for more space
+and time than a phone-only target.
+
+| Goal | Rough hardware | Full build time (order of magnitude) |
+|------|----------------|--------------------------------------|
+| Minimum that can finish | 64 GB RAM, modern multi-core CPU, 500 GB+ free SSD | Many hours (often half a day or more) |
+| Comfortable personal workstation | 64 to 128 GB RAM, 16+ cores, 1 TB+ NVMe | Several hours |
+| About **2 hours** (our reference host) | Dual Intel Xeon Gold 6252 (48 cores / 96 threads), **256 GB** RAM, multi-TB fast disk | ~2 hours for a clean Bliss OS x86 build |
+
+Also use a recent **Ubuntu LTS** (or similarly new 64-bit Linux with glibc 2.17+).
+Building inside a small VM with 16 to 32 GB RAM is usually too slow or will OOM
+during Soong analysis.
+
+If you need builds without standing up that kind of machine, Navotpala Tech
+offers commercial compile / build services for Bass OS and related stacks:
+https://navotpala.tech/ (Bass: https://bassos.navotpala.tech/). Bliss OS itself
+stays the public personal / community project.
 
 -----------------------
 
