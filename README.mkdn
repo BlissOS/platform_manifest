@@ -94,7 +94,7 @@ That stages Noble `libxml2` / `libicu74` into `prebuilts/mesa-build-deps/root/li
 
 **Sync repo**
 
-    repo sync -c --force-sync --no-tags --no-clone-bundle -j$(nproc --all) --optimized-fetch --prune
+    repo sync -c --force-sync --no-tags --no-clone-bundle -j4 --optimized-fetch --prune
 
 ## Options
 
