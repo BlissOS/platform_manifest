@@ -36,6 +36,9 @@
   <project path="vendor/dual-shade" name="Bliss-Bass/dual-shade" remote="ghub" revision="main" />
   <project path="vendor/retro-style" name="Bliss-Bass/retro-style" remote="ghub" revision="main" />
 
+  <!-- EthernetConfig (wired NIC UI + boot helper). Open-source Bliss-Bass. -->
+  <project path="packages/apps/EthernetConfig" name="Bliss-Bass/packages_apps_EthernetConfig" remote="ghub" revision="dev/bass-a16" />
+
   <!-- BlissOS GApps with x86_64; release ISOs stay vanilla, GApps via recovery zip. -->
   <remove-project name="MindTheGapps/vendor_gapps" />
   <project path="vendor/gapps" name="BlissOS/vendor_gapps" remote="ghub" revision="cinnamonbun" />
