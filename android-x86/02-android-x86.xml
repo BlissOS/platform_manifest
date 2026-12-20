@@ -52,6 +52,13 @@
   <project path="hardware/intel/common/media-driver" name="hardware_intel_common_media-driver" remote="ag-github" revision="25.4" />
   <project path="hardware/intel/common/vaapi" name="platform_hardware_intel_common_vaapi" remote="ag-github" revision="14-x86" />
 
+  <!-- Intel Codec2 (MediaSDK_C2 + oneVPL). Bass forks for mediasdk_c2 /
+       onevpl-intel-gpu; MediaSDK and libvpl stay on Celadon. -->
+  <project name="projectceladon/MediaSDK" path="vendor/intel/external/mediasdk_opensource" remote="ghub" revision="6685a8a59fa115097870217b1771c2018fa7918c" />
+  <project name="Bliss-Bass/vendor_intel_mediasdk_c2" path="vendor/intel/mediasdk_c2" remote="ghub" revision="220daa522de13426683cbe74693b399056e5f58c" />
+  <project name="projectceladon/libvpl" path="vendor/intel/external/onevpl" remote="ghub" revision="994df235e85ccbe5fe2d1a1b31b02ccffc2c6097" />
+  <project name="Bliss-Bass/vendor_intel_external_onevpl-intel-gpu" path="vendor/intel/external/onevpl-intel-gpu" remote="ghub" revision="fb43e0284108757c3eabf63d16c47811c9e52f87" />
+
   <!-- Misc -->
   <project path="external/dialog" name="external_dialog" remote="ag-github" revision="20240619" />
   <project path="external/dmidecode" name="external_dmidecode" remote="ag-github" revision="3.5" />
