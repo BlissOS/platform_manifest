@@ -110,9 +110,22 @@ That stages Noble `libxml2` / `libicu74` into `prebuilts/mesa-build-deps/root/li
 
 ## Initializing Repository
 
-**Repo initialization**
+**Repo initialization** (current `xylobium-x86` branch tips)
 
     repo init -u https://github.com/BlissOS/platform_manifest.git -b xylobium-x86 --git-lfs
+
+**Pinned snapshot** (exact SHAs from a published `snapshots/*` branch)
+
+    repo init -u https://github.com/BlissOS/platform_manifest.git -b snapshots/xylobium-x86-20261231 --git-lfs
+
+Replace the date with the snapshot you want. Snapshot branches are listed at
+https://github.com/BlissOS/platform_manifest/branches. Each `snapshots/<name>`
+branch points `default.xml` at `android-x86/snapshots/<name>.xml`, so `repo sync`
+checks out those pins instead of moving branch tips.
+
+SSH works the same way:
+
+    repo init -u git@github.com:BlissOS/platform_manifest.git -b snapshots/xylobium-x86-20261231 --git-lfs
 
 **Sync repo**
 
