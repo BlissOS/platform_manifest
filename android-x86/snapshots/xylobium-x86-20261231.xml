@@ -1310,7 +1310,7 @@
   <project name="platform_packages_services_Telecomm" path="packages/services/Telecomm" remote="BlissRoms" revision="578142e3d42f57c97239ed281150a789f510f4b6" upstream="xylobium" dest-branch="xylobium" groups="pdk-cw-fs,pdk-fs"/>
   <project name="platform_system_core" path="system/core" remote="bos" revision="daddc0b8d46845c2ce78b8e2d8ce765b93993bd4" upstream="xylobium-x86" dest-branch="xylobium-x86" groups="pdk"/>
   <project name="platform_system_sepolicy" path="system/sepolicy" remote="BlissRoms" revision="8a68b21ffb51bba1599e3bc3a375495c0f94f220" upstream="xylobium" dest-branch="xylobium" groups="pdk"/>
-  <project name="platform_vendor_bliss" path="vendor/bliss" remote="bos" revision="617a3a1c675376a4f33c81dd992aed565708bbf1" upstream="xylobium-x86" dest-branch="xylobium-x86"/>
+  <project name="platform_vendor_bliss" path="vendor/bliss" remote="bos" revision="84cea327f8222105d1a9e2190ee89d86e328b38f" upstream="xylobium-x86" dest-branch="xylobium-x86"/>
   <project name="platform_vendor_extras" path="vendor/extras" remote="BlissRoms-GitLab" revision="e77b97f73d9a0f57f6c8003653fcfeae618190c9" upstream="xylobium" dest-branch="xylobium"/>
   <project name="projectceladon/MediaSDK" path="vendor/intel/external/mediasdk_opensource" remote="ghub" revision="6685a8a59fa115097870217b1771c2018fa7918c"/>
   <project name="projectceladon/libvpl" path="vendor/intel/external/onevpl" remote="ghub" revision="994df235e85ccbe5fe2d1a1b31b02ccffc2c6097"/>
