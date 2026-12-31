@@ -52,12 +52,13 @@
   <project path="hardware/intel/common/media-driver" name="hardware_intel_common_media-driver" remote="ag-github" revision="25.4" />
   <project path="hardware/intel/common/vaapi" name="platform_hardware_intel_common_vaapi" remote="ag-github" revision="14-x86" />
 
-  <!-- Intel Codec2 (MediaSDK_C2 + oneVPL). Bass forks for mediasdk_c2 /
-       onevpl-intel-gpu; MediaSDK and libvpl stay on Celadon. -->
+  <!-- Intel Codec2 (MediaSDK_C2 + oneVPL). mediasdk_c2 and
+       onevpl-intel-gpu live on android-generic; MediaSDK is BlissOS;
+       libvpl stays on Celadon. -->
   <project name="MediaSDK" path="vendor/intel/external/mediasdk_opensource" remote="bos" revision="xylobium-x86" />
-  <project name="vendor_intel_mediasdk_c2" path="vendor/intel/mediasdk_c2" remote="bos" revision="xylobium-x86" />
+  <project name="vendor_intel_mediasdk_c2" path="vendor/intel/mediasdk_c2" remote="ag-github" revision="xylobium-x86" />
   <project name="projectceladon/libvpl" path="vendor/intel/external/onevpl" remote="ghub" revision="main" />
-  <project name="vendor_intel_external_onevpl-intel-gpu" path="vendor/intel/external/onevpl-intel-gpu" remote="bos" revision="xylobium-x86" />
+  <project name="vendor_intel_external_onevpl-intel-gpu" path="vendor/intel/external/onevpl-intel-gpu" remote="ag-github" revision="xylobium-x86" />
 
   <!-- Misc -->
   <project path="external/dialog" name="external_dialog" remote="ag-github" revision="20240619" />
