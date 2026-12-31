@@ -22,4 +22,8 @@
           fetch="https://github.com/los-tv-x86"
           revision="lineage-24.0" />
 
+  <remote name="bos"
+          fetch="https://github.com/BlissOS"
+          revision="xylobium-x86" />
+
 </manifest>

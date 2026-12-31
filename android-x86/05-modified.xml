@@ -25,7 +25,7 @@
   <project path="device/lineage/atv" name="android_device_lineage_atv" remote="bass-core" />
   <project path="external/mksh" name="android_external_mksh" remote="bass-core" groups="pdk" />
   <project path="external/toybox" name="android_external_toybox" remote="bass-core" />
-  <project path="hardware/interfaces" name="android_hardware_interfaces" remote="bass-core" groups="pdk,sysui-studio" />
+  <project path="hardware/interfaces" name="android_hardware_interfaces" remote="bos" groups="pdk,sysui-studio" revision="xylobium-x86" />
   <project path="packages/modules/NetworkStack" name="android_packages_modules_NetworkStack" remote="bass-core" groups="pdk-cw-fs,pdk-fs" />
   <project path="prebuilts/abi-dumps/vndk" name="android_prebuilts_abi-dumps_vndk" remote="bass-core" groups="pdk-cw-fs,pdk-fs" />
   <project path="system/apex" name="android_system_apex" remote="bass-core" groups="pdk" />

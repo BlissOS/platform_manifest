@@ -32,9 +32,9 @@
   <project path="external/libdrm" name="platform_external_libdrm" remote="bass-core" />
   <project path="external/llvm-project" name="external_llvm-project" remote="los-tv-x86" revision="release_22.x" />
   <project path="external/mesa3d" name="external_mesa" remote="bass-core" />
-  <project path="external/minigbm" name="external_minigbm" remote="bass-core" />
+  <project path="external/minigbm" name="external_minigbm" remote="bos" revision="xylobium-x86" />
   <project path="external/hbm-prebuilts" name="external_hbm-prebuilts" remote="ag-github" revision="11" />
-  <project path="prebuilts/mesa-build-deps" name="waydroid/android_prebuilts_mesa-tools" remote="ghub" revision="main" />
+  <project path="prebuilts/mesa-build-deps" name="android_prebuilts_mesa-tools" remote="bos" revision="xylobium-x86" />
 
   <!-- Kernel -->
   <project path="kernel/x86/common" name="kerNel_common" remote="ag-github" sync-s="true" revision="hm/crimson" />
@@ -54,10 +54,10 @@
 
   <!-- Intel Codec2 (MediaSDK_C2 + oneVPL). Bass forks for mediasdk_c2 /
        onevpl-intel-gpu; MediaSDK and libvpl stay on Celadon. -->
-  <project name="projectceladon/MediaSDK" path="vendor/intel/external/mediasdk_opensource" remote="ghub" revision="6685a8a59fa115097870217b1771c2018fa7918c" />
-  <project name="Bliss-Bass/vendor_intel_mediasdk_c2" path="vendor/intel/mediasdk_c2" remote="ghub" revision="220daa522de13426683cbe74693b399056e5f58c" />
-  <project name="projectceladon/libvpl" path="vendor/intel/external/onevpl" remote="ghub" revision="994df235e85ccbe5fe2d1a1b31b02ccffc2c6097" />
-  <project name="Bliss-Bass/vendor_intel_external_onevpl-intel-gpu" path="vendor/intel/external/onevpl-intel-gpu" remote="ghub" revision="fb43e0284108757c3eabf63d16c47811c9e52f87" />
+  <project name="MediaSDK" path="vendor/intel/external/mediasdk_opensource" remote="bos" revision="xylobium-x86" />
+  <project name="vendor_intel_mediasdk_c2" path="vendor/intel/mediasdk_c2" remote="bos" revision="xylobium-x86" />
+  <project name="projectceladon/libvpl" path="vendor/intel/external/onevpl" remote="ghub" revision="main" />
+  <project name="vendor_intel_external_onevpl-intel-gpu" path="vendor/intel/external/onevpl-intel-gpu" remote="bos" revision="xylobium-x86" />
 
   <!-- Misc -->
   <project path="external/dialog" name="external_dialog" remote="ag-github" revision="20240619" />
