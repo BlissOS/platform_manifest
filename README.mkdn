@@ -136,15 +136,59 @@ SSH uses the same branch names:
 	BLISS_BUILD_VARIANT - (vanilla, foss, microg, gapps) - Extra apps/services to include.
 ***Note: Default BLISS_BUILD_VARIANT is VANILLA.***
 
+Release ISOs stay vanilla. Use GApps only for local testing; shipping builds
+should flash the zip from https://github.com/BlissOS/vendor_gapps/releases.
+
 ## Building
 
-     . build/envsetup.sh
-     lunch bliss_x86_64_tablet-userdebug
-     m
+    . build/envsetup.sh
+    lunch bliss_x86_64_tablet-userdebug
+    m
 
-Or via blissify when available for the product:
+Preferred x86 helper after `envsetup.sh`:
 
-     blissify options deviceCodename
+    blissify [options] deviceCodename
+
+`deviceCodename` is the Bliss product without the `bliss_` prefix. `x86_iso` is
+an alias for `x86_64_tablet`.
+
+    blissify x86_64_tablet
+    blissify --ota --codename=DesktopAlpha x86_64_tablet
+
+On `x86_64_tablet`, `blissify` builds `iso_img`, copies artifacts under
+`images/`, and exports `BLISS_BUILDTYPE=OFFICIAL` when that variable is unset.
+Matching release keys still come from `vendor/bliss-priv`. Override with
+`export BLISS_BUILDTYPE=UNOFFICIAL` before calling `blissify`.
+
+Each real `blissify` run writes `.last_command` and appends a timestamped line
+to `.build_args_list` at the workspace root.
+
+### blissify options
+
+    -h | --help              Show this dialog
+    -c | --clean             Clean up before running the build
+    -d | --devclean          Clean up device tree before running the build
+    -v | --vanilla           No app store solution (default)
+    -g | --gapps             Google Play Services (local/dev; releases stay vanilla)
+    -f | --fossa             FOSS apps (arm64-v8a)
+    -F | --fossx             FOSS apps (x86_64)
+    -m | --microg            MicroG
+    -u | --userdebug         userdebug (default)
+    -U | --user              user
+    -e | --eng               eng
+    --ota                    Also build/package the Bliss OTA zip
+    --ota-uri=URL            Override bliss.updater.uri (≤91 bytes)
+    --codename=NAME          OTA channel id (alias: --ota-channel)
+    --ota-channel=NAME       Same as --codename
+
+`--ota` on x86 also builds `otapackage`. When `--ota-uri` is omitted, the
+updater checks these SourceForge URLs:
+
+    https://downloads.sf.net/project/blissos-x86/OTA/{channel}/{device}/{variant}/builds
+    https://downloads.sf.net/project/blissos-dev/OTA/{channel}/{device}/{variant}/builds
+
+`--codename` sets `ro.bliss.ota.channel`, `{channel}` in the URI, and adds the
+token to the ISO/zip filename.
 
 ## Report build issues
 - You can reach us via [Telegram (Android™-Generic (x86 PC) Community Development)](https://t.me/androidgenericpc)
